@@ -1,0 +1,650 @@
+BRAINWARE UNIVERSITY
+398, Ramkrishnapur Road, Barasat, North 24 Parganas, Kolkata - 700 125
+DESIGN AND DEVELOPMENT OF A JAVASCRIPT-BASED
+STUDENT MANAGEMENT SYSTEM
+A PROJECT REPORT
+Submitted by
+[STUDENT NAME(S)]
+Student Name	Student Code
+Nandini Datta 	BWU/BCA/25/440
+Shapla Rani	BWU/BCA/25/377
+Aashutosh Kumar	BWU/BCA/25/441
+Disha Baidya	BWU/BCA/25/028
+Toufiq Ahmad	BWU/BCA/25/455
+
+in partial fulfillment for the award of the degree
+ of
+ BACHELOR OF COMPUTER APPLICATIONS
+in
+DEPARTMENT OF COMPUTATIONAL SCIENCE
+BRAINWARE UNIVERSITY
+ 398, Ramkrishnapur Road, Barasat, North 24 Parganas, Kolkata – 700 125
+
+
+   
+                                         DESIGN AND DEVELOPMENT OF A
+JAVASCRIPT-BASED STUDENT MANAGEMENT SYSTEM Submitted by
+Student Name	Student Code
+Nandini Datta 	BWU/BCA/25/440
+Shapla Rani	BWU/BCA/25/377
+Aashutosh Kumar	BWU/BCA/25/441
+Disha Baidya	BWU/BCA/25/028
+Toufiq Ahmad	BWU/BCA/25/455
+                                                           STUDENT NAME(S)
+                                                    in partial fulfillment for the award of 
+                                      BACHELOR OF COMPUTER APPLICATION
+                                                                in
+                                   DEPARTMENT OF COMPUTATIONAL SCIENCE
+BRAINWARE UNIVERSITY
+398, Ramkrishnapur Road, Barasat, North 24 Parganas, Kolkata - 700 125
+
+ BRAINWARE UNIVERSITY
+398, Ramkrishnapur Road, Barasat, North 24 Parganas, Kolkata - 700 125
+[DEPARTMENT NAME]
+BONAFIDE CERTIFICATE
+Certified that this project report entitled “Design and Development of a JavaScript-Based Student Management System” is the bonafide work of “[STUDENT NAME(S)]”, bearing Student Code(s) [STUDENT CODE(S)], Registration Number(s) [REGISTRATION NUMBER(S)] and Roll Number(s) [ROLL NUMBER(S)], who carried out the project work under my supervision.
+
+
+
+____________________________
+SIGNATURE
+
+HEAD OF THE DEPARTMENT
+Brainware University	____________________________
+SIGNATURE
+
+SUPERVISOR
+[ACADEMIC DESIGNATION]
+Brainware University
+
+ ACKNOWLEDGEMENT
+We express our sincere gratitude to Brainware University for providing the academic environment and facilities required to complete this project titled “Design and Development of a JavaScript-Based Student Management System”.
+We are thankful to our project supervisor, [SUPERVISOR NAME], for valuable guidance, constructive suggestions and continuous support during the planning, design, implementation and documentation of this project. We also thank the Head of the Department and all faculty members for their encouragement and academic assistance.
+We acknowledge the support of our classmates, friends and family members, whose suggestions and encouragement helped us complete this work. Finally, we thank all authors and developers whose documentation and learning resources helped us understand HTML, CSS, JavaScript and browser-based data storage.
+The project is an academic prototype. The implementation details in this report should be checked against the final submitted application before evaluation.
+
+
+Student signatures (each student must sign by hand and write the student code):
+Student Name	Student Code	Signature
+[STUDENT 1 NAME]	[CODE]	________________________
+[STUDENT 2 NAME, IF ANY]	[CODE]	________________________
+[STUDENT 3 NAME, IF ANY]	[CODE]	________________________
+
+
+ ABSTRACT
+The Student Management System is a browser-based application designed to organize basic student information in a structured and convenient manner. Educational institutions and small academic groups often need to maintain student records such as student identification number, name, contact details, course, semester and academic status. Maintaining these details manually can lead to duplication, inconsistent records and delays when searching or updating information.
+The proposed system provides a simple interface through which an authorized user can add, view, search, edit and delete student records. The project is designed using HTML for page structure, CSS for presentation and JavaScript for application logic and user interaction. For the prototype described in this report, browser localStorage is assumed as the persistence mechanism. It allows records to remain available in the same browser on the same device after the page is refreshed. This approach is suitable for demonstration and learning, but it is not a substitute for a secure central database in a multi-user institutional environment.
+The report presents the objectives, planning, requirement analysis, system flow, proposed design and experimental results of the application-based project. It also discusses the limitations of client-side storage and possible enhancements such as server-side authentication, role-based access, database integration, attendance management, marks management and report generation. The expected outcome is a functional academic prototype that demonstrates the use of JavaScript to perform CRUD (Create, Read, Update and Delete) operations and manage student information through a user-friendly interface.
+Keywords: Student Management System, JavaScript, HTML, CSS, localStorage, CRUD, Student Records.
+
+ TABLE OF CONTENTS
+Note: Page numbers should be refreshed after the final report is edited and formatted in Microsoft Word. Use References > Table of Contents > Update Table if an automatic table of contents is inserted by the word processor.
+Chapter / Section	Title	Page No.
+	ABSTRACT	iii
+	LIST OF TABLES	iv
+	LIST OF FIGURES	v
+	LIST OF SYMBOLS, ABBREVIATIONS AND NOMENCLATURE	vi
+1	INTRODUCTION	1
+1.1	General	1
+1.2	Background	1
+1.3	Problem Statement	2
+1.4	Scope of the Project	2
+2	OBJECTIVE	3
+2.1	Primary Objective	3
+2.2	Specific Objectives	3
+3	PLANNING	4
+3.1	Project Planning Approach	4
+3.2	Development Schedule	4
+3.3	Feasibility Study	5
+4	REQUIREMENT ANALYSIS	6
+4.1	Functional Requirements	6
+4.2	Non-Functional Requirements	7
+4.3	Hardware and Software Requirements	7
+4.4	Data Requirements	8
+5	SYSTEM FLOW	9
+5.1	Context Level Diagram	9
+5.2	Data Flow Diagrams	10
+5.3	Use Case Diagram	11
+5.4	ER Diagram	12
+5.5	Activity Diagram	13
+5.6	Sequence Diagram	14
+5.7	Module Flowcharts	15
+6	PROPOSED DESIGN	16
+6.1	System Architecture	16
+6.2	Interface Design	17
+6.3	Data Design	18
+6.4	Validation and Error Handling	19
+6.5	Representative Code	20
+7	EXPERIMENTAL RESULT	21
+7.1	Testing Strategy	21
+7.2	Test Cases and Results	22
+7.3	Discussion	23
+8	FUTURE SCOPE	24
+9	CONCLUSION	25
+	APPENDICES	26
+	REFERENCES	28
+
+
+ LIST OF TABLES
+Table No.	Title
+Table 3.1	Proposed project development schedule
+Table 3.2	Feasibility analysis
+Table 4.1	Functional requirements
+Table 4.2	Non-functional requirements
+Table 4.3	Hardware and software requirements
+Table 4.4	Student data fields
+Table 7.1	Representative test cases
+
+
+ LIST OF FIGURES
+Figure No.	Title
+Figure 5.1	Context Level Diagram
+Figure 5.2	Data Flow Diagram – Level 0
+Figure 5.3	Data Flow Diagram – Level 1
+Figure 5.4	Use Case Diagram
+Figure 5.5	Entity Relationship Diagram
+Figure 5.6	Activity Diagram
+Figure 5.7	Sequence Diagram
+Figure 5.8	Add Student Module Flowchart
+Figure 5.9	Search and Update Module Flowchart
+Figure 6.1	Three-layer logical architecture
+Figure 6.2	Main dashboard wireframe
+
+
+ LIST OF SYMBOLS, ABBREVIATIONS AND NOMENCLATURE
+Term	Meaning
+CRUD	Create, Read, Update and Delete
+CSS	Cascading Style Sheets
+DFD	Data Flow Diagram
+DOM	Document Object Model
+ER	Entity Relationship
+HTML	HyperText Markup Language
+ID	Identification
+JS	JavaScript
+JSON	JavaScript Object Notation
+UI	User Interface
+UX	User Experience
+localStorage	Browser key-value storage that persists across browser sessions
+N	Number of student records in the application
+S	A student record
+
+
+ CHAPTER 1
+INTRODUCTION
+1.1 General
+A Student Management System is an application that helps organize information related to students. A typical record may contain a unique student ID, full name, contact information, course, semester and other academic details. The purpose of this project is to demonstrate how a web application can simplify the basic operations involved in maintaining such records.
+This project is developed as an application-based academic exercise using JavaScript. The interface is intended to be straightforward so that a user can perform common tasks without needing advanced technical knowledge. The application focuses on student record management rather than attempting to replace a complete institutional information system.
+1.2 Background
+In a manual record-keeping process, student information may be stored in paper registers or separate spreadsheet files. As the number of records increases, it may become difficult to locate a particular student, keep details consistent and identify duplicate entries. A small digital application can reduce repetitive work by providing structured forms, search facilities and a consistent record format.
+JavaScript is widely used to add dynamic behaviour to web pages. Together with HTML and CSS, it can support form handling, validation, filtering, table rendering and browser storage. The browser localStorage API provides a simple way to store string data as key-value pairs. In this prototype, student objects are converted to JSON strings before storage and parsed when the application loads.
+1.3 Problem Statement
+The project addresses the need for a simple and accessible method to maintain student details in a small-scale academic setting. The system should allow a user to enter student information, view stored records, search for a student, modify details and remove a record when necessary. The application should also reduce common input errors through validation.
+1.4 Scope of the Project
+The proposed prototype includes the following scope:
+•	Adding a student record through a form.
+•	Displaying all saved student records in a structured list or table.
+•	Searching records using a student ID or name.
+•	Editing an existing student record.
+•	Deleting a selected record after confirmation.
+•	Validating required fields and basic data formats.
+•	Saving and retrieving records through browser localStorage in the assumed implementation.
+The prototype does not claim to provide centralized multi-user access, institutional authentication, cloud synchronization, official transcript generation or integration with an existing university database. These capabilities require additional infrastructure and security controls.
+
+ CHAPTER 2
+OBJECTIVE
+2.1 Primary Objective
+The primary objective is to design and develop a user-friendly JavaScript-based Student Management System that performs essential student-record operations accurately and efficiently.
+2.2 Specific Objectives
+•	To create a clear and responsive user interface for entering and viewing student details.
+•	To implement CRUD operations using JavaScript.
+•	To validate user input before saving a record.
+•	To provide a search facility for locating student records.
+•	To store prototype data persistently in the browser using localStorage.
+•	To display appropriate messages for successful operations and invalid input.
+•	To test the main functions using representative test cases.
+•	To identify the limitations of the prototype and propose suitable future improvements.
+2.3 Expected Outcome
+At the end of the project, the expected outcome is a working browser-based prototype in which a user can manage a collection of student records through a simple interface. The implementation should demonstrate DOM manipulation, event handling, form validation, JavaScript objects and arrays, JSON conversion and browser storage.
+
+ CHAPTER 3
+PLANNING
+3.1 Project Planning Approach
+The project follows a small, iterative development approach. The requirements are identified first, followed by interface planning, implementation of the record operations, integration of storage, testing and documentation. Each module is checked independently before the complete application is reviewed.
+1.	Requirement identification: decide which student details must be stored and which operations are required.
+2.	Interface design: plan the form, navigation, student list and action controls.
+3.	Implementation: write HTML, CSS and JavaScript for the required modules.
+4.	Data persistence: connect the application logic to localStorage.
+5.	Testing: verify normal, invalid and boundary inputs.
+6.	Documentation: prepare diagrams, test records, limitations and references.
+3.2 Development Schedule
+Phase	Main Activity	Expected Deliverable
+1	Requirement collection and scope definition	Requirement list
+2	Interface and data structure design	Wireframe and student data model
+3	HTML and CSS development	Basic user interface
+4	JavaScript CRUD implementation	Working student record functions
+5	Storage and validation integration	Persistent prototype data and validation
+6	Testing and correction	Test results and corrected application
+7	Report preparation	Final project report and presentation
+
+3.3 Feasibility Study
+Type	Assessment
+Technical feasibility	The prototype can be developed with commonly available web technologies and a modern browser. No dedicated server is required for the localStorage-based version.
+Economic feasibility	The core development tools and browser APIs are available without paid licensing for a student prototype.
+Operational feasibility	The interface uses familiar forms, buttons, search fields and tables, making basic operations easy to understand.
+Schedule feasibility	The scope is limited to core student-record operations and can be completed in stages within an academic project schedule.
+
+3.4 Risks and Mitigation
+Potential risks include accidental deletion, duplicate student IDs, invalid input, loss of browser data and differences between browsers. The prototype can reduce these risks through confirmation prompts, uniqueness checks, validation, clear feedback and regular export or backup procedures. Since localStorage is device- and browser-specific, users should not treat it as a secure institutional record store.
+
+ CHAPTER 4
+REQUIREMENT ANALYSIS
+4.1 Functional Requirements
+ID	Requirement	Description
+FR-01	Add student	The user can enter student details and save a new record.
+FR-02	View students	The system displays the stored student records.
+FR-03	Search student	The user can search by student ID or name.
+FR-04	Update student	The user can select a record, edit its details and save changes.
+FR-05	Delete student	The user can delete a selected record after confirmation.
+FR-06	Validate input	The system checks required fields and basic formats.
+FR-07	Persist records	The prototype saves and loads records using localStorage.
+FR-08	Show feedback	The system displays success, warning or error messages.
+
+4.2 Non-Functional Requirements
+ID	Quality	Requirement
+NFR-01	Usability	Labels and controls should be clear and consistent.
+NFR-02	Performance	Common actions should respond promptly for a small collection of records.
+NFR-03	Reliability	The application should handle missing or malformed stored data without an uncontrolled crash.
+NFR-04	Compatibility	The interface should work in a modern standards-compliant browser.
+NFR-05	Maintainability	HTML, CSS and JavaScript should be organized into understandable sections or files.
+NFR-06	Security	The prototype should not store sensitive personal information or be treated as a secure production system.
+
+4.3 Hardware and Software Requirements
+Category	Minimum / Proposed Requirement
+Processor	Any modern desktop or laptop processor capable of running a current browser.
+Memory	4 GB RAM or higher recommended.
+Storage	A small amount of free disk space for project files.
+Operating system	Windows, Linux or macOS.
+Browser	A current version of Chrome, Firefox, Edge or another modern browser.
+Editor	Visual Studio Code or any text editor.
+Languages	HTML5, CSS3 and JavaScript.
+Storage mechanism	Browser localStorage for the prototype described in this report.
+
+4.4 Data Requirements
+Each student record should have a unique identifier. The following fields are proposed for the prototype. The final application may use a different set of fields; the report should be updated to match the actual implementation.
+Field	Type	Purpose	Validation
+studentId	String	Unique student identifier	Required; must be unique
+fullName	String	Student's name	Required; letters and common name characters
+email	String	Contact email	Optional or required as decided; basic email format
+phone	String	Contact number	Optional; digits and permitted symbols
+course	String	Course or programme	Required
+semester	String / Number	Current semester	Required; valid configured value
+address	String	Contact address	Optional
+
+4.5 Assumptions and Constraints
+This report assumes a front-end implementation using HTML, CSS and JavaScript, with localStorage used for persistence. It assumes that the application is used by one person on one browser profile at a time. If the actual project uses a backend, database, login system or different modules, the architecture, requirements, diagrams and code examples must be revised accordingly.
+
+ CHAPTER 5
+SYSTEM FLOW
+5.1 Context Level Diagram
+The context-level view treats the Student Management System as one process. The user provides student details and operation requests. The system returns displayed records, search results and operation status.
+Figure 5.1: Context Level Diagram
+                 Student details / search / edit / delete request
+      +------+ ---------------------------------------------------->
+      | User |             +----------------------------------+
+      +------+ <-----------|     STUDENT MANAGEMENT SYSTEM   |
+             Records, search results, validation and status
+                           +----------------------------------+
+
+5.2 Data Flow Diagrams
+5.2.1 DFD – Level 0
+The Level 0 DFD divides the system into the main processes: manage student details, search or view records, and maintain stored records. The local browser storage acts as the data store in the assumed prototype.
+Figure 5.2: Data Flow Diagram – Level 0
++------+     details / action     +----------------------+
+| User | -----------------------> | 1.0 Manage Students  |
++------+                          +----------+-----------+
+   ^                                         |
+   | records / status                        | save / update / delete
+   |                                         v
+   |                               +----------------------+
+   +-------------------------------| D1: Student Records  |
+                                   | (localStorage)       |
+                                   +----------------------+
+
+5.2.2 DFD – Level 1
+The Level 1 DFD expands the student management process into input validation, record creation or modification, record retrieval, search and deletion.
+Figure 5.3: Data Flow Diagram – Level 1
++------+     form data      +------------------+
+| User | -----------------> | 1.1 Validate Data|
++------+                    +--------+---------+
+                                    |
+                           valid    |    invalid
+                                    v
+                         +----------------------+
+                         | 1.2 Create / Update  |
+                         +----------+-----------+
+                                    |
+                                    v
+                         +----------------------+
+                         | D1: Student Records  |
+                         +----------+-----------+
+                                    ^
+                   read / search   |    delete
+                         +----------+-----------+
+                         | 1.3 View / Search /  |
+                         |     Delete Records   |
+                         +----------+-----------+
+                                    |
+                                    v
+                              +---------+
+                              |  User   |
+                              +---------+
+
+5.3 Use Case Diagram
+The primary actor is the administrator or user operating the prototype. The actor can add, view, search, update and delete student records. Input validation and storage operations support these use cases.
+Figure 5.4: Use Case Diagram
+              +------------------------------------------+
+              |       STUDENT MANAGEMENT SYSTEM          |
+              |                                          |
+              |  (Add Student)     (View Students)       |
+              |  (Search Student)  (Update Student)      |
+              |  (Delete Student)  (Validate Details)    |
+              +------------------------------------------+
+                           ^
+                           |
+                       +--------+
+                       |  User  |
+                       +--------+
+
+5.4 ER Diagram
+The prototype uses a simple Student entity. The studentId field is the primary key and uniquely identifies each record. If the system is extended to include courses, attendance or marks, additional entities and relationships can be introduced.
+Figure 5.5: Entity Relationship Diagram
++--------------------------------------------------+
+|                    STUDENT                       |
++--------------------------------------------------+
+| PK  studentId : String                           |
+|     fullName  : String                           |
+|     email     : String                           |
+|     phone     : String                           |
+|     course    : String                           |
+|     semester  : String / Number                  |
+|     address   : String                           |
++--------------------------------------------------+
+       One record represents one student
+
+5.5 Activity Diagram
+The activity flow begins when the user opens the application. The user chooses an operation. For an add or update operation, the system validates the form before saving. For a search or view operation, the system retrieves matching records and displays them.
+Figure 5.6: Activity Diagram
+       [Start]
+          |
+   [Open application]
+          |
+   [Choose operation]
+          |
+   +------+----------------------+
+   |      |          |           |
+ [Add]  [View]    [Search]   [Edit/Delete]
+   |      |          |           |
+[Enter] [Load]   [Enter term] [Select record]
+   |      |          |           |
+[Validate]       [Filter data] [Confirm action]
+   |      |          |           |
++--+--+   +----------+-----------+
+|     |
+Valid? No --> [Show validation message]
+ |
+Yes
+ |
+[Save / update records]
+ |
+[Refresh display]
+ |
+ [End]
+
+5.6 Sequence Diagram
+The sequence diagram shows a typical add-student operation. The user submits the form, the interface passes the values to the JavaScript logic, validation is performed, and the storage layer saves the updated collection.
+Figure 5.7: Sequence Diagram
+User        Interface       JavaScript Logic      localStorage
+ |              |                  |                   |
+ |--submit----->|                  |                   |
+ |              |--form values---->|                   |
+ |              |                  |--validate         |
+ |              |                  |--get existing---->|
+ |              |                  |<----records-------|
+ |              |                  |--append & save--->|
+ |              |                  |<------status------|
+ |              |<--success/error--|                   |
+ |<--updated view------------------|                   |
+
+5.7 Flow Chart for Individual Modules
+5.7.1 Add Student Module
+Figure 5.8: Add Student Module Flowchart
+ [Start] -> [Open Add Form] -> [Enter Details]
+                                  |
+                             [Validate]
+                                  |
+                           <All fields valid?>
+                             /          \
+                           No            Yes
+                           |              |
+                    [Show message]   [Check duplicate ID]
+                                          |
+                                    <ID already exists?>
+                                      /          \
+                                    Yes          No
+                                     |            |
+                              [Show warning] [Save record]
+                                                  |
+                                            [Refresh list]
+                                                  |
+                                                [End]
+
+5.7.2 Search and Update Module
+Figure 5.9: Search and Update Module Flowchart
+ [Start] -> [Enter search term] -> [Find matching record]
+                                         |
+                                  <Record found?>
+                                    /       \
+                                  No         Yes
+                                  |           |
+                           [Show no result] [Display record]
+                                               |
+                                          [Edit details]
+                                               |
+                                           [Validate]
+                                               |
+                                          [Save changes]
+                                               |
+                                         [Refresh display]
+                                               |
+                                             [End]
+
+
+ CHAPTER 6
+PROPOSED DESIGN
+6.1 System Architecture
+The proposed application follows a simple three-layer logical arrangement. The presentation layer contains the HTML interface and CSS styling. The application layer contains JavaScript functions for validation, search and CRUD operations. The data layer uses browser localStorage in the assumed implementation.
+Figure 6.1: Three-layer Logical Architecture
++---------------------------------------------+
+| PRESENTATION LAYER                          |
+| HTML forms, buttons, tables, messages       |
++----------------------+----------------------+
+                       |
+                       v
++---------------------------------------------+
+| APPLICATION LAYER                           |
+| JavaScript events, validation, CRUD, search |
++----------------------+----------------------+
+                       |
+                       v
++---------------------------------------------+
+| DATA LAYER                                  |
+| JSON serialization + browser localStorage  |
++---------------------------------------------+
+
+6.2 Interface Design
+The interface should present a clear heading, a student entry form, a search field and a student list. Each record may include Edit and Delete controls. Labels should be associated with their inputs, and feedback messages should be visible without requiring the user to inspect the browser console.
+Figure 6.2: Main Dashboard Wireframe (illustrative)
++-----------------------------------------------------------+
+|                 STUDENT MANAGEMENT SYSTEM                 |
++-----------------------------------------------------------+
+| Add / Update Student                                      |
+| Student ID: [____________]  Name: [____________________]  |
+| Email:      [____________]  Phone:[____________________]  |
+| Course:     [____________]  Semester:[_________________]  |
+| Address:    [__________________________________________]  |
+|                         [Save Student] [Clear]             |
++-----------------------------------------------------------+
+| Search: [________________________________] [Search]        |
++-----------------------------------------------------------+
+| ID       | Name       | Course   | Semester | Actions      |
+|----------|------------|----------|----------|--------------|
+| ...      | ...        | ...      | ...      | Edit / Delete|
++-----------------------------------------------------------+
+
+6.3 Data Design
+A student can be represented as a JavaScript object. A collection of student objects can be stored as an array. Since localStorage stores string values, JSON.stringify() is used before saving and JSON.parse() is used after retrieving.
+Code 6.1: Illustrative Student Object
+const student = {
+  studentId: "STU001",
+  fullName: "Example Student",
+  email: "student@example.com",
+  phone: "9000000000",
+  course: "BCA",
+  semester: "1",
+  address: "Example address"
+};
+
+Code 6.2: Illustrative Storage Functions
+const STORAGE_KEY = "studentRecords";
+ 
+function getStudents() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved ? JSON.parse(saved) : [];
+}
+ 
+function saveStudents(students) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+}
+
+6.4 Validation and Error Handling
+Validation should be performed before a record is stored. Required fields should not be empty, the student ID should be unique, and email and phone fields should follow the application's expected formats. Validation messages should explain how the user can correct the problem. The application should also handle an empty storage value and, where practical, malformed JSON data.
+•	Required-field validation prevents incomplete records.
+•	A duplicate-ID check prevents two records from using the same identifier.
+•	Confirmation before deletion reduces accidental removal.
+•	A try/catch block may be used when parsing stored JSON.
+•	The interface should display a useful message when no search result is found.
+6.5 Representative Code Segment
+The following example illustrates a basic uniqueness check and record insertion. It is representative code for explaining the design; it should be compared with the actual source code submitted by the project group.
+Code 6.3: Illustrative Add Student Logic
+function addStudent(newStudent) {
+  const students = getStudents();
+ 
+  const duplicate = students.some(
+    student => student.studentId === newStudent.studentId
+  );
+ 
+  if (duplicate) {
+    return { success: false, message: "Student ID already exists." };
+  }
+ 
+  students.push(newStudent);
+  saveStudents(students);
+ 
+  return { success: true, message: "Student added successfully." };
+}
+
+6.6 Security and Privacy Considerations
+Browser localStorage is not encrypted by default and can be accessed by scripts running on the same origin. Therefore, the prototype should use sample or non-sensitive information during demonstrations. A production system should use secure authentication, authorization, server-side validation, protected database access, HTTPS, backups and appropriate privacy controls. The project should not store passwords or sensitive identity documents in localStorage.
+
+ CHAPTER 7
+EXPERIMENTAL RESULT
+7.1 Testing Strategy
+Testing is required to check whether each operation behaves as expected. The proposed test strategy includes functional testing of the add, view, search, update and delete modules, as well as validation testing for empty fields and duplicate identifiers. Tests should be performed in the target browser using representative sample records.
+7.2 Test Cases and Results
+The table below provides a test plan and expected outcomes. Replace the Status column with the actual result obtained after running the final application. Do not claim a test passed unless it has been executed.
+Test ID	Test Scenario	Input / Action	Expected Result	Actual Status
+TC-01	Add valid student	Enter all required valid details	Record is saved and appears in the list	[To be tested]
+TC-02	Required field missing	Leave student name blank	Validation message is displayed; record is not saved	[To be tested]
+TC-03	Duplicate student ID	Enter an ID already in storage	Duplicate warning is displayed	[To be tested]
+TC-04	View records	Open student list	Saved records are displayed	[To be tested]
+TC-05	Search existing student	Search by a known ID or name	Matching record is displayed	[To be tested]
+TC-06	Search unavailable student	Search using an unknown value	No-record message is displayed	[To be tested]
+TC-07	Update student	Change a saved student's course	Updated details are displayed after saving	[To be tested]
+TC-08	Delete student	Confirm deletion of a record	Selected record is removed from the list	[To be tested]
+TC-09	Refresh browser	Reload the application	Records remain if localStorage is used and not cleared	[To be tested]
+
+7.3 Analysis and Discussion
+The test cases cover the main user operations and common input errors. Successful execution would indicate that the core record-management workflow is functioning for the tested conditions. The actual result must be documented from the running application. Any failed test should be investigated, corrected and repeated before the final demonstration.
+For a localStorage-based prototype, persistence is limited to the same browser origin and browser profile. Clearing browser data may remove the records. The prototype also does not provide concurrent access or centralized data sharing. These factors should be considered when interpreting the result.
+7.4 Outcome
+The intended outcome is a compact application that demonstrates how JavaScript can manage structured records through an interactive web interface. The project provides practical experience in DOM manipulation, event-driven programming, form validation, array operations, JSON handling and browser storage. The final evaluation should be based on the working application and completed test evidence.
+
+ CHAPTER 8
+FUTURE SCOPE
+The project can be extended in several directions to make it suitable for a larger academic environment. The following enhancements are proposed:
+•	Backend and database integration: use a server-side technology and a relational database such as MySQL or PostgreSQL to provide centralized storage.
+•	Authentication and authorization: introduce secure login and role-based access for administrators, teachers and students.
+•	Attendance management: add attendance entry, monthly summaries and attendance reports.
+•	Marks and results: maintain subject-wise marks, grades and academic performance summaries.
+•	Course and department management: create separate course, department, semester and subject records with relationships.
+•	Import and export: allow authorized users to import records from CSV and export filtered reports.
+•	Responsive interface: improve the layout for mobile phones, tablets and desktop screens.
+•	Audit history: record who changed a record and when, to support accountability.
+•	Backup and recovery: introduce scheduled backups and restore facilities.
+•	Accessibility: improve keyboard navigation, semantic structure, labels and contrast.
+Any production-oriented extension should include a privacy and security review before real student information is stored or processed.
+
+ CHAPTER 9
+CONCLUSION
+The JavaScript-based Student Management System is proposed as a simple application for maintaining student information and performing basic record operations. The project applies HTML, CSS and JavaScript to create an interactive interface and demonstrates the use of JavaScript objects, arrays, form validation, event handling and data persistence.
+The application is intended to reduce the effort involved in basic student record handling by providing facilities to add, view, search, update and delete records. The report documents the project objectives, planning, requirements, system flow, proposed design and a test plan in the order prescribed for application-based projects by the Brainware University report template.
+The prototype described here assumes browser localStorage as its data storage mechanism. This makes it appropriate for a small academic demonstration, but it is not sufficient for secure, centralized or multi-user institutional use. A server-side application with a protected database, authentication, backups and role-based access would be required for such use.
+In conclusion, the project offers a practical foundation for understanding the development of a small web-based information management application. The final report should be updated with the actual screenshots, implementation details, test outcomes and student information before submission.
+
+ APPENDICES
+Appendix A: User Guide
+7.	Open the project folder and launch the main HTML file in a supported modern browser, or run it using the local development setup specified by the project group.
+8.	Use the student form to enter the required student details.
+9.	Select the Save Student control to submit the form. Correct any validation messages shown by the application.
+10.	Use the search field to locate a student by ID or name.
+11.	Choose Edit to load a record into the form, make the required changes and save the update.
+12.	Choose Delete only after checking the selected record and confirming the action.
+13.	Use the browser profile in which the records were created. In the localStorage prototype, records are not automatically synchronized across devices.
+Appendix B: Suggested Project Folder Structure
+Code B.1: Example Folder Structure
+student-management-system/
+|-- index.html
+|-- css/
+|   |-- style.css
+|-- js/
+|   |-- app.js
+|   |-- storage.js
+|   |-- validation.js
+|-- assets/
+|   |-- images/
+|-- README.md
+
+Appendix C: Sample Student Data
+Student ID	Name	Course	Semester	Email
+STU001	Aarav Sen	BCA	1	aarav@example.com
+STU002	Mira Das	BCA	1	mira@example.com
+STU003	Rohan Roy	BCA	2	rohan@example.com
+
+The names and email addresses in this table are fictional sample data for demonstration only.
+Appendix D: Submission Customization Checklist
+•	Replace all square-bracket placeholders with correct student, department, degree and supervisor details.
+•	Confirm that the project title matches the submitted application.
+•	Update the technology stack, data fields, diagrams and code samples to match the actual implementation.
+•	Insert genuine screenshots of the running application and provide numbered captions.
+•	Run every test case and replace [To be tested] with the actual observed result.
+•	Obtain the required signatures on the Bonafide Certificate and Acknowledgement page.
+•	Refresh the Table of Contents and page numbers after final formatting.
+•	Verify the references and access dates for all online sources used.
+
+ REFERENCES
+The following references provide background documentation for the web technologies discussed in this report. The group should add any books, tutorials, articles or other resources actually consulted during development, and should ensure that every in-text citation has a corresponding entry.
+14.	Mozilla Developer Network (MDN) (n.d.) ‘JavaScript’, MDN Web Docs. Available at: https://developer.mozilla.org/en-US/docs/Web/JavaScript (Accessed: 30 November 2026).
+15.	Mozilla Developer Network (MDN) (n.d.) ‘Window: localStorage property’, MDN Web Docs. Available at: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage (Accessed: 30 November 2026).
+16.	Mozilla Developer Network (MDN) (n.d.) ‘Document Object Model (DOM)’, MDN Web Docs. Available at: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model (Accessed: 30 November 2026).
+17.	WHATWG (Living Standard) (n.d.) ‘HTML Living Standard’. Available at: https://html.spec.whatwg.org/ (Accessed: 30 November 2026).
+18.	World Wide Web Consortium (W3C) (n.d.) ‘Cascading Style Sheets (CSS)’. Available at: https://www.w3.org/Style/CSS/ (Accessed: 30 November 2026).
